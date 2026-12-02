@@ -20,6 +20,6 @@ public class Kafe08 {
         System.out.println("Silakan pilih menu yang Anda inginkan.");
     }
     public static void main(String[] args) {
-        Menu("Andi",true);
+        Menu("budi",false);
     }
 }
