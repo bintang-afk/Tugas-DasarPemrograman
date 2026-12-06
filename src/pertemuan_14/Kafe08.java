@@ -2,22 +2,8 @@ package pertemuan_14;
 import java.util.Scanner;
 
 public class Kafe08 {
-    
-    
-    static Scanner input = new Scanner(System.in);
-    
-    public static void Menu(String namaPelanggan, String isMember,int jamKunjung) {
+    public static void Menu(String namaPelanggan, boolean isMember) {
         System.out.println("Selamat datang, "+ namaPelanggan+ "!");
-        
-        if (isMember.equalsIgnoreCase("y")) {
-            System.out.println();
-            System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
-        }
-        if (jamKunjung >= 14 && jamKunjung <=16) {
-            System.out.println("Happy Hour! Diskon 20% untuk semua minuman");
-            System.out.println();
-        }
-        
         System.out.println(" ===== MENU RESTO KAFE ===== ");
         System.out.println("1. Kopi Hitam - Rp 15,000");
         System.out.println("2. Cappuccino - Rp 20,000");
@@ -27,17 +13,31 @@ public class Kafe08 {
         System.out.println("6. Mie Goreng - Rp 18,000");
         System.out.println("==========================");
         System.out.println("Silakan pilih menu yang Anda inginkan.");
+        
+        if (isMember) {
+            System.out.println();
+            System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
+        }
+    }
+    
+    public static int hitungTotalHargaNoAbsen(int pilihanMenu , int banyakItem) {
+        int[] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
+
+        int hargaTotal = hargaItems[pilihanMenu - 1 ] * banyakItem;
+
+        return hargaTotal;
     }
     public static void main(String[] args) {
-        System.out.print("Masukkan nama pelanggan : ");
-        String namaPelanggan = input.nextLine();
-        System.out.print("Masukkan jam berapa pelanggan datang : ");
-        int jamKunjung = input.nextInt();
-        input.nextLine();
-        System.out.print("Apakah member (y/t): ");
-        String isMember = input.nextLine();
-        
-        Menu(namaPelanggan, isMember, jamKunjung);
+        Scanner sc = new Scanner(System.in);
+        Menu("Andi", true);
 
+        System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
+        int pilihanMenu = sc.nextInt();
+        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+        int banyakItem = sc.nextInt();
+
+        int totalBayar = hitungTotalHargaNoAbsen(pilihanMenu, banyakItem);
+        System.out.println("Total harga untuk pesanan Anda : RP"+totalBayar);
+        sc.close();
     }
 }
