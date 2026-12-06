@@ -29,15 +29,26 @@ public class Kafe08 {
     }
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        int totalBayar =0;
+        String tanmbahMenu;
         Menu("Andi", true);
 
-        System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
-        int pilihanMenu = sc.nextInt();
-        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
-        int banyakItem = sc.nextInt();
+        do {    
+            System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
+            int pilihanMenu = sc.nextInt();
 
-        int totalBayar = hitungTotalHargaNoAbsen(pilihanMenu, banyakItem);
-        System.out.println("Total harga untuk pesanan Anda : RP"+totalBayar);
+            if (pilihanMenu <= 0 || pilihanMenu >=7 ) {
+                System.out.println("Menu tidak tersedia");
+            } else {
+                System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+                int banyakItem = sc.nextInt();
+                totalBayar += hitungTotalHargaNoAbsen(pilihanMenu, banyakItem);
+            }            
+            System.out.print("Apakah anda ingin memesan lagi? y/t :");
+            tanmbahMenu = sc.next();
+        } while (tanmbahMenu.equalsIgnoreCase("y"));
+
+        System.out.println("Total harga untuk pesanan Akhir Anda adalah : Rp."+totalBayar);
         sc.close();
     }
 }
