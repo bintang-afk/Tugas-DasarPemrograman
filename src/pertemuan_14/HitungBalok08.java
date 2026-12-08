@@ -3,6 +3,16 @@ package pertemuan_14;
 import java.util.Scanner;
 
 public class HitungBalok08 {
+
+    static int hitungLuas(int pjg , int lb) {
+        int Luas = pjg *  lb;
+        return Luas;
+    }
+
+    static int hitungVolume(int tinggi, int a , int b) {
+        int volume = hitungLuas(a, b)* tinggi;
+        return volume;
+    }
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
         int p, l, t, L, vol;
@@ -15,9 +25,9 @@ public class HitungBalok08 {
         System.out.print("Masukkan tinggi : ");
         t = input.nextInt();
 
-        L = p * l;
+        L = hitungLuas(p, l);
         System.out.println("Luas persegi panjang adalah "+ L);
-        vol = p * l * t;
+        vol = hitungVolume(t, p , l);
         System.out.println("Volume balok adalah "+ vol);
 
         input.close();
